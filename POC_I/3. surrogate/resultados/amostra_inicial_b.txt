@@ -1,0 +1,12 @@
+Variante B (100 candidatos): amostra inicial 20, 40 e 11D-1 (instâncias 1 a 5)
+
+Mediana de delta_HV final (menor é melhor)
+ D |    A (NSGA-II) |       B ini 20 |       B ini 40 |    B ini 11D-1
+ 5 |          0.252 |          0.187 |          0.175 |          0.188
+10 |          0.274 |          0.229 |          0.220 |          0.256
+20 |          0.284 |          0.267 |          0.258 |          0.272
+
+Contra 'B ini 20': % de execuções melhores | Wilcoxon pareado (p) | quem é melhor
+ 5 | A (NSGA-II):  29% | p = 8.1e-16 | B ini 20  ||  B ini 40:  48% | p = 4.3e-01 | B ini 20  ||  B ini 11D-1:  43% | p = 3.5e-03 | B ini 20
+10 | A (NSGA-II):  31% | p = 7.9e-11 | B ini 20  ||  B ini 40:  47% | p = 5.0e-01 | B ini 20  ||  B ini 11D-1:  40% | p = 5.5e-05 | B ini 20
+20 | A (NSGA-II):  38% | p = 6.1e-06 | B ini 20  ||  B ini 40:  59% | p = 7.8e-03 | B ini 40  ||  B ini 11D-1:  44% | p = 4.5e-03 | B ini 20

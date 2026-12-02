@@ -1,0 +1,8 @@
+Pré-seleção da variante B: D = 10, 55 funções, instâncias 1 e 2, 100 candidatos
+
+Mediana de delta_HV final (menor é melhor)
+ D |    A (NSGA-II) |          media |          mista |      lcb k=0.5 |        lcb k=1 |        lcb k=2 |  lcb k=1 posto |        oraculo
+10 |          0.287 |          0.345 |          0.301 |          0.256 |          0.238 |          0.271 |          0.248 |          0.131
+
+Contra 'A (NSGA-II)': % de execuções melhores | Wilcoxon pareado (p) | quem é melhor
+10 | media:  32% | p = 2.5e-07 | A (NSGA-II)  ||  mista:  44% | p = 3.6e-01 | A (NSGA-II)  ||  lcb k=0.5:  65% | p = 9.7e-04 | lcb k=0.5  ||  lcb k=1:  66% | p = 9.8e-04 | lcb k=1  ||  lcb k=2:  51% | p = 8.9e-01 | lcb k=2  ||  lcb k=1 posto:  61% | p = 3.8e-03 | lcb k=1 posto  ||  oraculo:  99% | p = 1.4e-19 | oraculo

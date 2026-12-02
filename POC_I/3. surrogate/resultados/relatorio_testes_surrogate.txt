@@ -1,0 +1,20 @@
+S1 — Com 20 candidatos (sem filtro), a variante B é igual à variante A
+[PASSOU] S1 sem filtro = A: f1, f20, f46 (D = 10): avaliações idênticas? [True, True, True]
+
+S2 — Orçamento exato (30 x D), conferido pelo COCO
+variante B: [((1, 5), 150), ((1, 10), 300), ((1, 20), 600), ((46, 5), 150), ((46, 10), 300), ((46, 20), 600)]
+COCO:       [((1, 5), 150), ((1, 10), 300), ((1, 20), 600), ((46, 5), 150), ((46, 10), 300), ((46, 20), 600)]
+[PASSOU] S2 orçamento: critério: as duas contagens batem e são iguais a 30 x D
+
+S3 — Reprodutibilidade
+[PASSOU] S3 reprodutibilidade: seed 7 x seed 7 idênticos? True | seed 7 x seed 8 diferentes? True
+
+S4 — Surrogate perfeito (oráculo) x variante A, 55 funções, D = 10, instância 1
+mediana A 0.274 | mediana B com oráculo 0.139 | oráculo melhor em 100% das funções
+[PASSOU] S4 oráculo: critério: com previsões perfeitas, B vence A em pelo menos 80% das funções
+
+S5 — O Random Forest aprende (tau de Kendall entre previsto e real dos escolhidos)
+tau médio 0.63 | gerações com tau > 0: 100% (140 gerações em 10 funções)
+[PASSOU] S5 o modelo aprende: critério: tau médio > 0,2 e positivo em pelo menos 80% das gerações (acaso = 0)
+
+RESUMO: 5/5 testes da variante B passaram.

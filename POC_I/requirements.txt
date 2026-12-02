@@ -1,0 +1,12 @@
+# Versões usadas nos experimentos do projeto. Instale com: pip install -r requirements.txt
+# Importante: o scikit-learn muda o Random Forest entre versões; para reproduzir
+# exatamente os números da variante B, use a 1.8.0.
+CairoSVG==2.9.1
+coco-experiment==2.8.3
+cocopp==2.9.1
+deap==1.4.4
+matplotlib==3.11.2
+moocore==0.3.2
+numpy==2.5.3
+scikit-learn==1.8.0
+scipy==1.18.1

@@ -1,0 +1,161 @@
+================================================================================
+FASE 6 — COMPARAÇÃO FINAL A x B x C
+15 funções (uma por grupo) x D = 5, 10, 20 x 15 instâncias = 225 execuções por variante e dimensão, pareadas (mesma seed)
+Orçamento 30 x D; população 20; amostra inicial 40; C: Claude haiku (low), 20 propostas por geração
+================================================================================
+
+================================================================================
+D = 5: 225 execuções pareadas por variante; orçamento 150 avaliações
+================================================================================
+1. delta_HV final (menor é melhor): mediana (quartis 25%–75%) e média
+   Busca aleatória            0.3745 (0.245–0.569)   média 0.5829
+   A: NSGA-II                 0.2375 (0.142–0.400)   média 0.3024
+   B: + RF                    0.1913 (0.112–0.367)   média 0.2623
+   C: + RF + Claude           0.1878 (0.098–0.336)   média 0.2424
+   C com falso (perturba)     0.1985 (0.104–0.343)   média 0.2900
+   C com falso (aleatório)    0.1868 (0.113–0.366)   média 0.2619
+
+2. Comparações pareadas (Wilcoxon; p ajustado por Holm nas três comparações principais)
+                                      mediana da dif.   vence         p   p (Holm)
+   B: + RF x A: NSGA-II                       -0.0390     74%   1.0e-14    2.1e-14
+   C: + RF + Claude x B: + RF                 -0.0075     58%   2.5e-03    2.5e-03
+   C: + RF + Claude x A: NSGA-II              -0.0433     75%   1.1e-17    3.4e-17
+   C: + RF + Claude x C com falso (perturba)         -0.0101     62%   1.6e-04
+   C: + RF + Claude x C com falso (aleatório)         -0.0098     57%   9.5e-04
+   Queda da mediana: A -> B 0.0462 (19%); B -> C 0.0035 (2%); A -> C 0.0496 (21%)
+
+3. Por grupo de funções (mediana das 15 instâncias; [melhor das três])
+   função  grupo                                               A      B      C   C vence B
+      f01  separável + separável                           0.187  [0.124]  0.136      73%
+      f03  separável + moderada                            0.157  [0.114]  0.157      53%
+      f05  separável + mal-condicionada                    0.243   0.191  [0.173]     67%
+      f07  separável + multimodal                          0.319   0.270  [0.229]     60%
+      f09  separável + fracamente estruturada              0.152   0.128  [0.093]     60%
+      f20  moderada + moderada                             0.142   0.113  [0.098]     40%
+      f22  moderada + mal-condicionada                     0.269  [0.234]  0.236      67%
+      f24  moderada + multimodal                           0.356  [0.255]  0.267      60%
+      f26  moderada + fracamente estruturada               0.119   0.066  [0.054]     53%
+      f35  mal-condicionada + mal-condicionada             0.292  [0.211]  0.214      53%
+      f37  mal-condicionada + multimodal                   0.393   0.386  [0.365]     73%
+      f39  mal-condicionada + fracamente estruturada       0.268   0.190  [0.187]     40%
+      f46  multimodal + multimodal                         0.443   0.417  [0.403]     60%
+      f48  multimodal + fracamente estruturada             0.311  [0.188]  0.197      67%
+      f53  fracamente estruturada + fracamente estruturada  0.032   0.021  [0.016]     40%
+   Melhor mediana: A em 0, B em 6, C em 9 das 15 funções
+
+4. Mesma qualidade com menos avaliações? Primeira avaliação em que a variante atinge o
+   delta_HV FINAL da outra, na mesma execução (% do orçamento; mediana entre as que atingem)
+   B: + RF            atinge o final de A: NSGA-II  : em  74% das execuções; nelas, com  75% do orçamento (113 de 150 avaliações)
+   C: + RF + Claude   atinge o final de A: NSGA-II  : em  75% das execuções; nelas, com  71% do orçamento (107 de 150 avaliações)
+   C: + RF + Claude   atinge o final de B: + RF     : em  58% das execuções; nelas, com  83% do orçamento (124 de 150 avaliações)
+
+5. Custo por execução
+   A: 0.010 s | B: 0.35 s | C: 53 s (quase tudo é a espera pelo Claude)
+   C: 1350 chamadas ao Claude (6 por execução, 1 por geração), 8.8 s por chamada, 0 falhas
+
+================================================================================
+D = 10: 225 execuções pareadas por variante; orçamento 300 avaliações
+================================================================================
+1. delta_HV final (menor é melhor): mediana (quartis 25%–75%) e média
+   Busca aleatória            0.5246 (0.370–0.703)   média 0.5471
+   A: NSGA-II                 0.2431 (0.147–0.372)   média 0.2732
+   B: + RF                    0.2141 (0.111–0.355)   média 0.2416
+   C: + RF + Claude           0.2061 (0.115–0.342)   média 0.2311
+   C com falso (perturba)     0.2171 (0.118–0.350)   média 0.2433
+   C com falso (aleatório)    0.2155 (0.116–0.347)   média 0.2445
+
+2. Comparações pareadas (Wilcoxon; p ajustado por Holm nas três comparações principais)
+                                      mediana da dif.   vence         p   p (Holm)
+   B: + RF x A: NSGA-II                       -0.0246     69%   2.2e-10    4.5e-10
+   C: + RF + Claude x B: + RF                 -0.0079     57%   3.6e-03    3.6e-03
+   C: + RF + Claude x A: NSGA-II              -0.0312     77%   3.2e-15    9.5e-15
+   C: + RF + Claude x C com falso (perturba)         -0.0082     58%   1.4e-03
+   C: + RF + Claude x C com falso (aleatório)         -0.0146     64%   4.3e-06
+   Queda da mediana: A -> B 0.0290 (12%); B -> C 0.0080 (4%); A -> C 0.0369 (15%)
+
+3. Por grupo de funções (mediana das 15 instâncias; [melhor das três])
+   função  grupo                                               A      B      C   C vence B
+      f01  separável + separável                           0.215  [0.178]  0.188      33%
+      f03  separável + moderada                            0.160   0.137  [0.133]     40%
+      f05  separável + mal-condicionada                    0.251   0.237  [0.203]     80%
+      f07  separável + multimodal                          0.356  [0.292]  0.344      60%
+      f09  separável + fracamente estruturada              0.136   0.109  [0.089]     60%
+      f20  moderada + moderada                             0.077   0.054  [0.046]     80%
+      f22  moderada + mal-condicionada                     0.368   0.300  [0.264]     47%
+      f24  moderada + multimodal                           0.245  [0.233]  0.283      53%
+      f26  moderada + fracamente estruturada               0.077   0.066  [0.060]     47%
+      f35  mal-condicionada + mal-condicionada             0.283   0.272  [0.232]     60%
+      f37  mal-condicionada + multimodal                   0.407   0.387  [0.360]     60%
+      f39  mal-condicionada + fracamente estruturada       0.303   0.264  [0.231]     67%
+      f46  multimodal + multimodal                         0.362   0.400  [0.329]     73%
+      f48  multimodal + fracamente estruturada             0.267   0.214  [0.212]     27%
+      f53  fracamente estruturada + fracamente estruturada  0.050   0.042  [0.025]     67%
+   Melhor mediana: A em 0, B em 3, C em 12 das 15 funções
+
+4. Mesma qualidade com menos avaliações? Primeira avaliação em que a variante atinge o
+   delta_HV FINAL da outra, na mesma execução (% do orçamento; mediana entre as que atingem)
+   B: + RF            atinge o final de A: NSGA-II  : em  69% das execuções; nelas, com  80% do orçamento (239 de 300 avaliações)
+   C: + RF + Claude   atinge o final de A: NSGA-II  : em  77% das execuções; nelas, com  76% do orçamento (228 de 300 avaliações)
+   C: + RF + Claude   atinge o final de B: + RF     : em  57% das execuções; nelas, com  82% do orçamento (245 de 300 avaliações)
+
+5. Custo por execução
+   A: 0.025 s | B: 1.15 s | C: 176 s (quase tudo é a espera pelo Claude)
+   C: 2925 chamadas ao Claude (13 por execução, 1 por geração), 13.7 s por chamada, 0 falhas
+
+================================================================================
+D = 20: 225 execuções pareadas por variante; orçamento 600 avaliações
+================================================================================
+1. delta_HV final (menor é melhor): mediana (quartis 25%–75%) e média
+   Busca aleatória            0.6734 (0.554–0.823)   média 0.7101
+   A: NSGA-II                 0.2628 (0.178–0.387)   média 0.2850
+   B: + RF                    0.2487 (0.170–0.362)   média 0.2696
+   C: + RF + Claude           0.2431 (0.158–0.353)   média 0.2623
+   C com falso (perturba)     0.2301 (0.167–0.338)   média 0.2576
+   C com falso (aleatório)    0.2505 (0.166–0.369)   média 0.2692
+
+2. Comparações pareadas (Wilcoxon; p ajustado por Holm nas três comparações principais)
+                                      mediana da dif.   vence         p   p (Holm)
+   B: + RF x A: NSGA-II                       -0.0169     66%   5.7e-06    1.1e-05
+   C: + RF + Claude x B: + RF                 -0.0095     58%   3.5e-02    3.5e-02
+   C: + RF + Claude x A: NSGA-II              -0.0265     66%   7.1e-09    2.1e-08
+   C: + RF + Claude x C com falso (perturba)         -0.0018     52%   8.5e-01
+   C: + RF + Claude x C com falso (aleatório)         -0.0118     59%   1.7e-02
+   Queda da mediana: A -> B 0.0142 (5%); B -> C 0.0056 (2%); A -> C 0.0197 (8%)
+
+3. Por grupo de funções (mediana das 15 instâncias; [melhor das três])
+   função  grupo                                               A      B      C   C vence B
+      f01  separável + separável                           0.236   0.198  [0.191]     47%
+      f03  separável + moderada                           [0.250]  0.266   0.258      40%
+      f05  separável + mal-condicionada                    0.288   0.299  [0.271]     87%
+      f07  separável + multimodal                          0.336  [0.312]  0.316      53%
+      f09  separável + fracamente estruturada              0.183  [0.156]  0.157      40%
+      f20  moderada + moderada                             0.158  [0.094]  0.125      60%
+      f22  moderada + mal-condicionada                     0.363   0.312  [0.296]     40%
+      f24  moderada + multimodal                           0.296   0.309  [0.275]     53%
+      f26  moderada + fracamente estruturada               0.094   0.088  [0.075]     67%
+      f35  mal-condicionada + mal-condicionada             0.301   0.254  [0.246]     53%
+      f37  mal-condicionada + multimodal                   0.406   0.383  [0.368]     67%
+      f39  mal-condicionada + fracamente estruturada      [0.318]  0.346   0.321      47%
+      f46  multimodal + multimodal                         0.372  [0.339]  0.344      60%
+      f48  multimodal + fracamente estruturada             0.241   0.243  [0.219]     73%
+      f53  fracamente estruturada + fracamente estruturada  0.052   0.044  [0.030]     80%
+   Melhor mediana: A em 2, B em 4, C em 9 das 15 funções
+
+4. Mesma qualidade com menos avaliações? Primeira avaliação em que a variante atinge o
+   delta_HV FINAL da outra, na mesma execução (% do orçamento; mediana entre as que atingem)
+   B: + RF            atinge o final de A: NSGA-II  : em  66% das execuções; nelas, com  84% do orçamento (502 de 600 avaliações)
+   C: + RF + Claude   atinge o final de A: NSGA-II  : em  66% das execuções; nelas, com  77% do orçamento (461 de 600 avaliações)
+   C: + RF + Claude   atinge o final de B: + RF     : em  58% das execuções; nelas, com  80% do orçamento (481 de 600 avaliações)
+
+5. Custo por execução
+   A: 0.055 s | B: 5.72 s | C: 665 s (quase tudo é a espera pelo Claude)
+   C: 6300 chamadas ao Claude (28 por execução, 1 por geração), 23.3 s por chamada, 0 falhas
+
+================================================================================
+RESUMO POR DIMENSÃO
+================================================================================
+     D       A       B       C  C vence B  p (Holm)  C vence A  C atinge A   com  C melhor em
+     5   0.237   0.191   0.188        58%   2.5e-03        75%         75%   71%     9 de 15
+    10   0.243   0.214   0.206        57%   3.6e-03        77%         77%   76%    12 de 15
+    20   0.263   0.249   0.243        58%   3.5e-02        66%         66%   77%     9 de 15
+   Todas as dimensões (675 execuções): C vence B em 57% (p = 3.0e-06) e A em 73% (p = 1.6e-38)

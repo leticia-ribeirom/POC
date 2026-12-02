@@ -1,0 +1,30 @@
+======================================================================
+Baseline no bbob-biobj: 55 funções x D=[5, 10, 20] x 15 instâncias = 2475 execuções por algoritmo
+Orçamento: 30 x D | população 20 | amostra inicial 40
+======================================================================
+NSGA-II: 64 s no total
+Aleatoria: 15 s no total
+
+delta_HV final (diferença para o HV de referência do COCO; menor é melhor)
+  D |  orç. |  NSGA-II mediana |  Aleatória mediana |  NSGA-II melhor em |  alvo 0.1 (NSGA-II)
+  5 |   150 |            0.252 |              0.384 |                84% |                 19%
+ 10 |   300 |            0.280 |              0.594 |                98% |                 16%
+ 20 |   600 |            0.299 |              0.727 |               100% |                 12%
+Wilcoxon pareado (NSGA-II < aleatória), todas as 2475 execuções: p = 0.0e+00
+
+Por grupo de funções, D = 10 (mediana de delta_HV sobre funções x instâncias)
+  separável + separável                          NSGA-II  0.154 | aleatória  0.393
+  separável + moderada                           NSGA-II  0.122 | aleatória  0.423
+  separável + mal-condicionada                   NSGA-II  0.246 | aleatória  0.512
+  separável + multimodal                         NSGA-II  0.308 | aleatória  0.596
+  separável + fracamente estruturada             NSGA-II  0.197 | aleatória  0.560
+  moderada + moderada                            NSGA-II  0.117 | aleatória  0.471
+  moderada + mal-condicionada                    NSGA-II  0.285 | aleatória  0.627
+  moderada + multimodal                          NSGA-II  0.309 | aleatória  0.566
+  moderada + fracamente estruturada              NSGA-II  0.202 | aleatória  0.703
+  mal-condicionada + mal-condicionada            NSGA-II  0.293 | aleatória  0.502
+  mal-condicionada + multimodal                  NSGA-II  0.346 | aleatória  0.606
+  mal-condicionada + fracamente estruturada      NSGA-II  0.363 | aleatória  0.688
+  multimodal + multimodal                        NSGA-II  0.414 | aleatória  0.646
+  multimodal + fracamente estruturada            NSGA-II  0.333 | aleatória  0.707
+  fracamente estruturada + fracamente estruturada NSGA-II  0.368 | aleatória  0.795

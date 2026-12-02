@@ -1,0 +1,47 @@
+PILOTO DA VARIANTE C — Claude Code (claude-code:haiku:low; modelo usado: claude-haiku-5-5)
+Opções retiradas por incompatibilidade com esta versão do Claude Code: nenhuma
+Chamadas: 39 (39 novas, 0 do cache) | falhas: 0
+Propostas válidas: 779 de 780 pedidas (100%); corrigidas (fora de [-5, 5]): 0; descartadas: 0
+Propostas do Claude escolhidas pelo RF e avaliadas: 487 de 780 avaliações (62%)
+Tempo por chamada: 14.8 s | tempo total do piloto: 9.8 min
+Estimativa do experimento no subconjunto: ~2925 chamadas, ~6.0 h com 2 processos (sem contar esperas pelo limite de uso)
+Limite de uso: se estas 39 chamadas consumiram p% da janela de 5 h, o subconjunto consome ~75 x p% (ex.: p = 2 -> ~150% -> 1.5 janelas de 5 h). Confira também o limite semanal.
+
+delta_HV final (D = 10, instância 1; menor = melhor):
+ função        A        B        C
+    f01    0.215    0.139    0.105
+    f24    0.524    0.409    0.456
+    f46    0.325    0.354    0.432
+(3 execuções não permitem conclusão: o piloto só verifica o funcionamento e o custo.)
+
+======================================================================
+Prompt da 1ª chamada:
+Minimizar f1 e f2 (caixa-preta, avaliação cara). x tem 10 variáveis em [-5, 5].
+Soluções avaliadas, por f1 (f normalizado na lista: 0 = melhor; * = não dominada):
+f1 f2 | x
+*0.000 0.677 | -2.67 -2.69 -2.81 -0.40 -2.10 -4.79 3.38 0.56 1.42 -3.14
+*0.070 0.500 | -1.56 -4.30 -3.40 0.27 -3.32 -2.27 2.12 -0.45 -1.78 -0.26
+*0.168 0.000 | -1.93 -1.73 -1.83 3.47 3.94 -1.97 -1.66 0.44 0.79 0.96
+ 0.274 0.386 | -3.27 0.49 2.03 1.74 -1.25 -0.61 0.08 2.78 0.21 -1.07
+ 0.278 0.238 | -1.22 -1.53 -2.94 1.74 -0.67 -3.06 -3.96 1.66 -2.04 -0.00
+ 0.351 0.370 | -1.93 -2.54 -4.19 -2.19 4.83 -0.52 1.52 1.43 4.41 -1.10
+ 0.389 0.673 | 3.22 -1.80 -3.93 0.14 4.19 -2.07 3.94 -3.58 4.10 -4.68
+ 0.393 0.724 | -1.04 -1.61 -2.42 -4.76 1.46 -0.83 0.71 -4.38 -1.45 -3.62
+ 0.460 0.317 | 1.49 -0.62 1.87 2.31 -2.62 -0.05 -0.21 -2.75 -0.88 0.60
+ 0.467 0.397 | 2.98 0.17 -2.77 1.49 -1.05 0.76 -1.79 1.31 -4.41 -2.01
+ 0.473 0.392 | 2.88 3.29 -1.59 1.15 2.82 -1.22 0.71 -2.76 -4.18 -2.33
+ 0.481 0.562 | -4.79 -4.82 -3.54 2.19 -3.40 2.05 1.78 0.45 -2.79 4.76
+ 0.487 1.000 | -4.15 -3.30 4.11 -2.87 2.59 1.00 3.41 -1.32 -1.60 -2.09
+ 0.519 0.413 | 4.70 -3.89 -2.85 1.18 4.80 0.43 1.88 1.62 -2.41 0.42
+ 0.536 0.251 | -3.97 4.11 -1.22 4.70 4.09 -2.06 -2.47 -0.23 -4.00 1.52
+ 0.611 0.144 | -0.10 -4.70 -4.57 2.03 4.83 0.93 -1.06 -3.30 0.02 4.82
+ 0.703 0.382 | -4.44 3.70 0.70 -3.00 0.05 -0.15 -1.43 -1.54 0.38 1.23
+ 0.718 0.248 | -0.07 3.63 -3.46 0.01 2.95 -4.23 4.49 -3.27 2.76 4.85
+ 0.917 0.368 | -3.85 3.85 -4.60 -2.60 4.88 -0.79 -3.84 -3.33 -2.59 2.44
+ 1.000 0.367 | 4.93 3.60 -3.79 -1.67 2.21 2.11 4.36 -0.78 3.30 1.70
+
+Proponha 20 x novos, diferentes dos da lista:
+- 10 refinando soluções * (passos pequenos nas variáveis que parecem importar);
+- 5 entre soluções * vizinhas, para preencher lacunas da frente;
+- 5 exploratórios, em regiões ainda não vistas, que possam estender a frente.
+Responda só com uma lista JSON de 20 listas de 10 números com 2 casas: [[...],[...]]

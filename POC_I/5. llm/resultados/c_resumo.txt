@@ -1,0 +1,138 @@
+FASE 5 — VARIANTE C (NSGA-II + Random Forest + LLM)
+Dimensões com resultados: 5, 10, 20. Em cada dimensão, só as execuções que
+todas as variantes daquela dimensão têm (mesma função, instância e seed). Menor delta_HV = melhor.
+
+==============================================================================
+D = 5: 225 execuções pareadas (15 funções x 15 instâncias)
+==============================================================================
+1. delta_HV final
+                            mediana    média
+A: NSGA-II                   0.2375   0.3024
+B: NSGA-II + RF              0.1913   0.2623
+C: + Claude                  0.1878   0.2424
+C: + falso (perturba)        0.1985   0.2900
+C: + falso (aleatório)       0.1868   0.2619
+
+2. Comparações pareadas (Wilcoxon; 'vence' = delta_HV menor na mesma execução)
+                                             mediana da dif.   vence         p
+C: + Claude x B: NSGA-II + RF                        -0.0075     58%    0.0025
+C: + falso (perturba) x B: NSGA-II + RF              -0.0013     52%      0.92
+C: + falso (aleatório) x B: NSGA-II + RF             -0.0000     50%      0.95
+C: + Claude x A: NSGA-II                             -0.0433     75%   1.1e-17
+C: + falso (perturba) x A: NSGA-II                   -0.0289     71%   1.5e-13
+C: + falso (aleatório) x A: NSGA-II                  -0.0366     72%   1.5e-12
+C: + Claude x C: + falso (perturba)                  -0.0101     62%   0.00016
+C: + Claude x C: + falso (aleatório)                 -0.0098     57%   0.00095
+
+3. Por grupo de funções (mediana do delta_HV; entre parênteses, % de vitórias sobre B)
+ função grupo                                                B          C_Claude         C_Perturb           C_Aleat
+    f01 separável + separável                            0.124     0.136 ( 73%)     0.133 ( 60%)     0.169 ( 40%)
+    f03 separável + moderada                             0.114     0.157 ( 53%)     0.135 ( 73%)     0.119 ( 53%)
+    f05 separável + mal-condicionada                     0.191     0.173 ( 67%)     0.190 ( 53%)     0.190 ( 53%)
+    f07 separável + multimodal                           0.270     0.229 ( 60%)     0.232 ( 67%)     0.283 ( 40%)
+    f09 separável + fracamente estruturada               0.128     0.093 ( 60%)     0.133 ( 47%)     0.124 ( 53%)
+    f20 moderada + moderada                              0.113     0.098 ( 40%)     0.132 ( 33%)     0.126 ( 47%)
+    f22 moderada + mal-condicionada                      0.234     0.236 ( 67%)     0.218 ( 53%)     0.183 ( 67%)
+    f24 moderada + multimodal                            0.255     0.267 ( 60%)     0.294 ( 33%)     0.243 ( 53%)
+    f26 moderada + fracamente estruturada                0.066     0.054 ( 53%)     0.062 ( 40%)     0.076 ( 40%)
+    f35 mal-condicionada + mal-condicionada              0.211     0.214 ( 53%)     0.221 ( 53%)     0.243 ( 47%)
+    f37 mal-condicionada + multimodal                    0.386     0.365 ( 73%)     0.385 ( 67%)     0.294 ( 53%)
+    f39 mal-condicionada + fracamente estruturada        0.190     0.187 ( 40%)     0.190 ( 53%)     0.214 ( 40%)
+    f46 multimodal + multimodal                          0.417     0.403 ( 60%)     0.341 ( 47%)     0.482 ( 53%)
+    f48 multimodal + fracamente estruturada              0.188     0.197 ( 67%)     0.222 ( 53%)     0.225 ( 47%)
+    f53 fracamente estruturada + fracamente estruturada   0.021     0.016 ( 40%)     0.024 ( 53%)     0.018 ( 67%)
+
+4. O LLM como gerador de candidatos
+C: + Claude: 1350 chamadas (1330 do cache, 0 falhas) | válidas 100% das pedidas, corrigidas 1, descartadas 0 | propostas avaliadas: 47% das avaliações | tempo por chamada nova: 8.8 s
+C: + falso (perturba): 1350 chamadas (0 do cache, 0 falhas) | válidas 100% das pedidas, corrigidas 1900, descartadas 0 | propostas avaliadas: 33% das avaliações | tempo por chamada nova: 0.0 s
+C: + falso (aleatório): 1350 chamadas (0 do cache, 0 falhas) | válidas 100% das pedidas, corrigidas 0, descartadas 0 | propostas avaliadas: 15% das avaliações | tempo por chamada nova: 0.0 s
+
+==============================================================================
+D = 10: 225 execuções pareadas (15 funções x 15 instâncias)
+==============================================================================
+1. delta_HV final
+                            mediana    média
+A: NSGA-II                   0.2431   0.2732
+B: NSGA-II + RF              0.2141   0.2416
+C: + Claude                  0.2061   0.2311
+C: + falso (perturba)        0.2171   0.2433
+C: + falso (aleatório)       0.2155   0.2445
+
+2. Comparações pareadas (Wilcoxon; 'vence' = delta_HV menor na mesma execução)
+                                             mediana da dif.   vence         p
+C: + Claude x B: NSGA-II + RF                        -0.0079     57%    0.0036
+C: + falso (perturba) x B: NSGA-II + RF               0.0003     49%      0.74
+C: + falso (aleatório) x B: NSGA-II + RF              0.0036     44%      0.12
+C: + Claude x A: NSGA-II                             -0.0312     77%   3.2e-15
+C: + falso (perturba) x A: NSGA-II                   -0.0230     68%   1.3e-08
+C: + falso (aleatório) x A: NSGA-II                  -0.0217     68%   2.6e-08
+C: + Claude x C: + falso (perturba)                  -0.0082     58%    0.0014
+C: + Claude x C: + falso (aleatório)                 -0.0146     64%   4.3e-06
+
+3. Por grupo de funções (mediana do delta_HV; entre parênteses, % de vitórias sobre B)
+ função grupo                                                B          C_Claude         C_Perturb           C_Aleat
+    f01 separável + separável                            0.178     0.188 ( 33%)     0.156 ( 53%)     0.198 ( 60%)
+    f03 separável + moderada                             0.137     0.133 ( 40%)     0.146 ( 40%)     0.131 ( 47%)
+    f05 separável + mal-condicionada                     0.237     0.203 ( 80%)     0.267 ( 47%)     0.253 ( 47%)
+    f07 separável + multimodal                           0.292     0.344 ( 60%)     0.312 ( 47%)     0.314 ( 40%)
+    f09 separável + fracamente estruturada               0.109     0.089 ( 60%)     0.120 ( 47%)     0.116 ( 47%)
+    f20 moderada + moderada                              0.054     0.046 ( 80%)     0.079 ( 67%)     0.057 ( 60%)
+    f22 moderada + mal-condicionada                      0.300     0.264 ( 47%)     0.285 ( 40%)     0.283 ( 47%)
+    f24 moderada + multimodal                            0.233     0.283 ( 53%)     0.305 ( 40%)     0.291 ( 20%)
+    f26 moderada + fracamente estruturada                0.066     0.060 ( 47%)     0.050 ( 27%)     0.074 ( 40%)
+    f35 mal-condicionada + mal-condicionada              0.272     0.232 ( 60%)     0.254 ( 67%)     0.224 ( 53%)
+    f37 mal-condicionada + multimodal                    0.387     0.360 ( 60%)     0.350 ( 60%)     0.369 ( 33%)
+    f39 mal-condicionada + fracamente estruturada        0.264     0.231 ( 67%)     0.234 ( 67%)     0.228 ( 60%)
+    f46 multimodal + multimodal                          0.400     0.329 ( 73%)     0.378 ( 53%)     0.389 ( 40%)
+    f48 multimodal + fracamente estruturada              0.214     0.212 ( 27%)     0.233 ( 27%)     0.278 ( 20%)
+    f53 fracamente estruturada + fracamente estruturada   0.042     0.025 ( 67%)     0.022 ( 60%)     0.028 ( 47%)
+
+4. O LLM como gerador de candidatos
+C: + Claude: 2925 chamadas (213 do cache, 0 falhas) | válidas 100% das pedidas, corrigidas 2, descartadas 0 | propostas avaliadas: 67% das avaliações | tempo por chamada nova: 13.7 s
+C: + falso (perturba): 2925 chamadas (0 do cache, 0 falhas) | válidas 100% das pedidas, corrigidas 5860, descartadas 0 | propostas avaliadas: 54% das avaliações | tempo por chamada nova: 0.0 s
+C: + falso (aleatório): 2925 chamadas (0 do cache, 0 falhas) | válidas 100% das pedidas, corrigidas 0, descartadas 0 | propostas avaliadas: 9% das avaliações | tempo por chamada nova: 0.0 s
+
+==============================================================================
+D = 20: 225 execuções pareadas (15 funções x 15 instâncias)
+==============================================================================
+1. delta_HV final
+                            mediana    média
+A: NSGA-II                   0.2628   0.2850
+B: NSGA-II + RF              0.2487   0.2696
+C: + Claude                  0.2431   0.2623
+C: + falso (perturba)        0.2301   0.2576
+C: + falso (aleatório)       0.2505   0.2692
+
+2. Comparações pareadas (Wilcoxon; 'vence' = delta_HV menor na mesma execução)
+                                             mediana da dif.   vence         p
+C: + Claude x B: NSGA-II + RF                        -0.0095     58%     0.035
+C: + falso (perturba) x B: NSGA-II + RF              -0.0093     55%    0.0052
+C: + falso (aleatório) x B: NSGA-II + RF             -0.0000     51%      0.86
+C: + Claude x A: NSGA-II                             -0.0265     66%   7.1e-09
+C: + falso (perturba) x A: NSGA-II                   -0.0233     68%     3e-11
+C: + falso (aleatório) x A: NSGA-II                  -0.0127     61%   5.9e-06
+C: + Claude x C: + falso (perturba)                  -0.0018     52%      0.85
+C: + Claude x C: + falso (aleatório)                 -0.0118     59%     0.017
+
+3. Por grupo de funções (mediana do delta_HV; entre parênteses, % de vitórias sobre B)
+ função grupo                                                B          C_Claude         C_Perturb           C_Aleat
+    f01 separável + separável                            0.198     0.191 ( 47%)     0.212 ( 47%)     0.208 ( 47%)
+    f03 separável + moderada                             0.266     0.258 ( 40%)     0.214 ( 40%)     0.225 ( 60%)
+    f05 separável + mal-condicionada                     0.299     0.271 ( 87%)     0.276 ( 67%)     0.294 ( 47%)
+    f07 separável + multimodal                           0.312     0.316 ( 53%)     0.314 ( 73%)     0.291 ( 60%)
+    f09 separável + fracamente estruturada               0.156     0.157 ( 40%)     0.158 ( 40%)     0.167 ( 53%)
+    f20 moderada + moderada                              0.094     0.125 ( 60%)     0.109 ( 60%)     0.136 ( 73%)
+    f22 moderada + mal-condicionada                      0.312     0.296 ( 40%)     0.237 ( 67%)     0.277 ( 40%)
+    f24 moderada + multimodal                            0.309     0.275 ( 53%)     0.264 ( 53%)     0.268 ( 47%)
+    f26 moderada + fracamente estruturada                0.088     0.075 ( 67%)     0.092 ( 40%)     0.088 ( 53%)
+    f35 mal-condicionada + mal-condicionada              0.254     0.246 ( 53%)     0.253 ( 47%)     0.256 ( 53%)
+    f37 mal-condicionada + multimodal                    0.383     0.368 ( 67%)     0.400 ( 47%)     0.396 ( 33%)
+    f39 mal-condicionada + fracamente estruturada        0.346     0.321 ( 47%)     0.297 ( 87%)     0.331 ( 53%)
+    f46 multimodal + multimodal                          0.339     0.344 ( 60%)     0.345 ( 40%)     0.372 ( 27%)
+    f48 multimodal + fracamente estruturada              0.243     0.219 ( 73%)     0.237 ( 60%)     0.231 ( 53%)
+    f53 fracamente estruturada + fracamente estruturada   0.044     0.030 ( 80%)     0.033 ( 60%)     0.044 ( 60%)
+
+4. O LLM como gerador de candidatos
+C: + Claude: 6300 chamadas (753 do cache, 0 falhas) | válidas 100% das pedidas, corrigidas 10, descartadas 1 | propostas avaliadas: 84% das avaliações | tempo por chamada nova: 23.3 s
+C: + falso (perturba): 6300 chamadas (0 do cache, 0 falhas) | válidas 100% das pedidas, corrigidas 21527, descartadas 0 | propostas avaliadas: 73% das avaliações | tempo por chamada nova: 0.0 s
+C: + falso (aleatório): 6300 chamadas (0 do cache, 0 falhas) | válidas 100% das pedidas, corrigidas 0, descartadas 0 | propostas avaliadas: 4% das avaliações | tempo por chamada nova: 0.0 s

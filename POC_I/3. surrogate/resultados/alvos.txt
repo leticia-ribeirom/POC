@@ -1,0 +1,12 @@
+Alvos do Random Forest (LCB k = 1, 100 candidatos, amostra inicial 40; instâncias 1 a 5)
+
+Mediana de delta_HV final (menor é melhor)
+ D |       B minmax |        B posto
+ 5 |          0.175 |          0.171
+10 |          0.220 |          0.231
+20 |          0.258 |          0.268
+
+Contra 'B minmax': % de execuções melhores | Wilcoxon pareado (p) | quem é melhor
+ 5 | B posto:  64% | p = 4.7e-06 | B posto
+10 | B posto:  53% | p = 3.5e-01 | B posto
+20 | B posto:  41% | p = 1.0e-03 | B minmax

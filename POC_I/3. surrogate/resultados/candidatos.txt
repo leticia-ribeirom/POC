@@ -1,0 +1,25 @@
+Variante B: número de candidatos por geração (instâncias 1 a 5; 825 execuções por configuração)
+
+Mediana de delta_HV final (menor é melhor)
+ D |    A (NSGA-II) |    B 100 cand. |    B 200 cand. |    B 500 cand.
+ 5 |          0.252 |          0.187 |          0.185 |          0.187
+10 |          0.274 |          0.229 |          0.227 |          0.224
+20 |          0.284 |          0.267 |          0.261 |          0.276
+
+Contra 'A (NSGA-II)': % de execuções melhores | Wilcoxon pareado (p) | quem é melhor
+ 5 | B 100 cand.:  71% | p = 8.1e-16 | B 100 cand.  ||  B 200 cand.:  72% | p = 1.0e-11 | B 200 cand.  ||  B 500 cand.:  63% | p = 4.3e-07 | B 500 cand.
+10 | B 100 cand.:  69% | p = 7.9e-11 | B 100 cand.  ||  B 200 cand.:  65% | p = 3.4e-10 | B 200 cand.  ||  B 500 cand.:  65% | p = 1.1e-06 | B 500 cand.
+20 | B 100 cand.:  62% | p = 6.1e-06 | B 100 cand.  ||  B 200 cand.:  62% | p = 1.2e-07 | B 200 cand.  ||  B 500 cand.:  65% | p = 4.1e-08 | B 500 cand.
+
+Comparação direta entre os números de candidatos (referência: 100)
+
+Mediana de delta_HV final (menor é melhor)
+ D |    B 100 cand. |    B 200 cand. |    B 500 cand.
+ 5 |          0.187 |          0.185 |          0.187
+10 |          0.229 |          0.227 |          0.224
+20 |          0.267 |          0.261 |          0.276
+
+Contra 'B 100 cand.': % de execuções melhores | Wilcoxon pareado (p) | quem é melhor
+ 5 | B 200 cand.:  45% | p = 5.0e-02 | B 100 cand.  ||  B 500 cand.:  42% | p = 1.1e-03 | B 100 cand.
+10 | B 200 cand.:  48% | p = 8.4e-01 | B 100 cand.  ||  B 500 cand.:  47% | p = 1.7e-01 | B 100 cand.
+20 | B 200 cand.:  55% | p = 3.7e-01 | B 200 cand.  ||  B 500 cand.:  53% | p = 2.6e-01 | B 500 cand.

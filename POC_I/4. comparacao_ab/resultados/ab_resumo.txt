@@ -1,0 +1,90 @@
+==============================================================================
+FASE 4 — Comparação A x B: 55 funções x D = [5, 10, 20] x 15 instâncias = 2475 execuções por algoritmo
+Orçamento 30 x D | população 20 | amostra inicial 40 | seeds = instâncias (iguais para A e B)
+==============================================================================
+
+delta_HV final: mediana (quartis 25%–75%); menor é melhor
+  D | orç. |             A: NSGA-II |        B: NSGA-II + RF | Aleatória | B melhor | Wilcoxon p | A ≤ 0,1 | B ≤ 0,1
+  5 |  150 |    0.252 (0.128–0.400) |    0.215 (0.113–0.381) |     0.384 |      66% |    1.3e-18 |     19% |     22%
+ 10 |  300 |    0.280 (0.147–0.441) |    0.251 (0.124–0.408) |     0.594 |      64% |    1.5e-17 |     16% |     20%
+ 20 |  600 |    0.299 (0.178–0.472) |    0.282 (0.167–0.443) |     0.727 |      64% |    1.1e-16 |     12% |     16%
+Todas as dimensões: B melhor em 65% das 2475 execuções; Wilcoxon pareado p = 1.2e-49; mediana da diferença (B - A) = -0.018
+
+Instâncias de ajuste (1 a 5) x instâncias novas (6 a 15): a vantagem de B se mantém?
+  ajuste 1-5, D =  5: A 0.219 | B 0.175 | B melhor em  66% | p = 3.6e-07
+  ajuste 1-5, D = 10: A 0.254 | B 0.220 | B melhor em  63% | p = 2.6e-06
+  ajuste 1-5, D = 20: A 0.270 | B 0.258 | B melhor em  67% | p = 8.1e-07
+  novas 6-15, D =  5: A 0.275 | B 0.235 | B melhor em  65% | p = 6.1e-13
+  novas 6-15, D = 10: A 0.290 | B 0.265 | B melhor em  64% | p = 1.1e-12
+  novas 6-15, D = 20: A 0.310 | B 0.296 | B melhor em  63% | p = 1.9e-11
+
+Por função: em quantas das 55 funções a mediana de B é menor que a de A
+  D =  5: B melhor em 44 de 55 funções
+  D = 10: B melhor em 44 de 55 funções
+  D = 20: B melhor em 34 de 55 funções
+
+Por grupo de funções: mediana de delta_HV (A | B | % de execuções em que B é melhor)
+  D = 5
+    separável + separável                            A  0.181 | B  0.132 |   87%
+    separável + moderada                             A  0.115 | B  0.099 |   68%
+    separável + mal-condicionada                     A  0.240 | B  0.196 |   70%
+    separável + multimodal                           A  0.312 | B  0.265 |   57%
+    separável + fracamente estruturada               A  0.176 | B  0.125 |   68%
+    moderada + moderada                              A  0.108 | B  0.081 |   60%
+    moderada + mal-condicionada                      A  0.181 | B  0.172 |   63%
+    moderada + multimodal                            A  0.326 | B  0.275 |   60%
+    moderada + fracamente estruturada                A  0.193 | B  0.155 |   62%
+    mal-condicionada + mal-condicionada              A  0.283 | B  0.256 |   73%
+    mal-condicionada + multimodal                    A  0.388 | B  0.370 |   62%
+    mal-condicionada + fracamente estruturada        A  0.310 | B  0.269 |   68%
+    multimodal + multimodal                          A  0.387 | B  0.379 |   62%
+    multimodal + fracamente estruturada              A  0.332 | B  0.284 |   62%
+    fracamente estruturada + fracamente estruturada  A  0.273 | B  0.159 |   67%
+  D = 10
+    separável + separável                            A  0.154 | B  0.138 |   73%
+    separável + moderada                             A  0.122 | B  0.087 |   75%
+    separável + mal-condicionada                     A  0.246 | B  0.225 |   63%
+    separável + multimodal                           A  0.308 | B  0.282 |   55%
+    separável + fracamente estruturada               A  0.197 | B  0.161 |   67%
+    moderada + moderada                              A  0.117 | B  0.093 |   60%
+    moderada + mal-condicionada                      A  0.285 | B  0.244 |   70%
+    moderada + multimodal                            A  0.309 | B  0.313 |   53%
+    moderada + fracamente estruturada                A  0.202 | B  0.138 |   67%
+    mal-condicionada + mal-condicionada              A  0.293 | B  0.272 |   64%
+    mal-condicionada + multimodal                    A  0.346 | B  0.374 |   53%
+    mal-condicionada + fracamente estruturada        A  0.363 | B  0.300 |   68%
+    multimodal + multimodal                          A  0.414 | B  0.429 |   64%
+    multimodal + fracamente estruturada              A  0.333 | B  0.366 |   55%
+    fracamente estruturada + fracamente estruturada  A  0.368 | B  0.367 |   73%
+  D = 20
+    separável + separável                            A  0.201 | B  0.184 |   76%
+    separável + moderada                             A  0.163 | B  0.147 |   78%
+    separável + mal-condicionada                     A  0.270 | B  0.241 |   60%
+    separável + multimodal                           A  0.298 | B  0.307 |   57%
+    separável + fracamente estruturada               A  0.300 | B  0.280 |   68%
+    moderada + moderada                              A  0.134 | B  0.114 |   62%
+    moderada + mal-condicionada                      A  0.282 | B  0.266 |   57%
+    moderada + multimodal                            A  0.336 | B  0.327 |   58%
+    moderada + fracamente estruturada                A  0.327 | B  0.218 |   73%
+    mal-condicionada + mal-condicionada              A  0.299 | B  0.254 |   78%
+    mal-condicionada + multimodal                    A  0.406 | B  0.385 |   53%
+    mal-condicionada + fracamente estruturada        A  0.414 | B  0.370 |   62%
+    multimodal + multimodal                          A  0.388 | B  0.404 |   60%
+    multimodal + fracamente estruturada              A  0.480 | B  0.444 |   60%
+    fracamente estruturada + fracamente estruturada  A  0.590 | B  0.530 |   71%
+
+Economia de avaliações: para cada execução, a primeira avaliação em que B atinge o
+delta_HV FINAL de A (mesma função, dimensão e instância), em % do orçamento
+  D =  5: B chega lá em 66% das execuções; nelas, mediana de 74% do orçamento (111 de 150 avaliações)
+  D = 10: B chega lá em 64% das execuções; nelas, mediana de 77% do orçamento (232 de 300 avaliações)
+  D = 20: B chega lá em 64% das execuções; nelas, mediana de 80% do orçamento (482 de 600 avaliações)
+
+Tempo médio por execução (s) — custo computacional do surrogate
+  D =  5: A  0.010 s | B   0.36 s (37x)
+  D = 10: A  0.023 s | B   1.16 s (50x)
+  D = 20: A  0.050 s | B   5.85 s (117x)
+
+Qualidade da previsão do Random Forest (tau de Kendall; 1 = ordem perfeita, 0 = acaso)
+  D =  5: média 0.61 | 1ª geração 0.59 | última 0.65 | tau > 0 em 100% das gerações
+  D = 10: média 0.62 | 1ª geração 0.56 | última 0.69 | tau > 0 em 100% das gerações
+  D = 20: média 0.65 | 1ª geração 0.52 | última 0.73 | tau > 0 em 100% das gerações
